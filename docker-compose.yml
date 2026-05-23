@@ -1,0 +1,44 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ptm-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_Strong_Password123!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+  redis:
+    image: redis:7-alpine
+    container_name: ptm-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ptm-api
+    depends_on:
+      - sqlserver
+      - redis
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=ProjectTaskManagementDb;User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;MultipleActiveResultSets=True"
+      ConnectionStrings__Redis: "redis:6379"
+      Jwt__Issuer: "ProjectTaskManagement.API"
+      Jwt__Audience: "ProjectTaskManagement.Clients"
+      Jwt__SecretKey: "CHANGE-ME-PLEASE-this-is-a-very-long-development-only-secret-key-32+bytes"
+      Jwt__AccessTokenExpirationMinutes: "120"
+      RunMigrationsOnStartup: "true"
+
+volumes:
+  sqlserver_data:
+  redis_data:

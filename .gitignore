@@ -1,0 +1,38 @@
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## VS Code
+.vscode/
+
+## Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+[Bb]uild/
+
+## NuGet
+*.nupkg
+*.snupkg
+.packages/
+
+## Environment & secrets
+*.env
+*.env.local
+secrets.json
+appsettings.*.Production.json
+
+## OS
+.DS_Store
+Thumbs.db
